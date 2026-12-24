@@ -280,7 +280,7 @@ async function submitContact() {
             </div>
         </header>
 
-        <aside class="hidden w-[286px] shrink-0 border-r border-black/5 bg-[#fbfcf9] px-7 py-8 dark:border-white/10 dark:bg-[#151a17] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <aside class="hidden w-[286px] shrink-0 overflow-y-auto border-r border-black/5 bg-[#fbfcf9] px-6 py-5 dark:border-white/10 dark:bg-[#151a17] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
             <button class="flex items-center gap-3 text-left" type="button" @click="setSection('home')">
                 <img :src="portraitUrl" alt="Alok Kumar portrait" class="h-11 w-11 rounded-2xl object-cover object-top ring-2 ring-ink/10 dark:ring-accent/60">
                 <span>
@@ -289,7 +289,7 @@ async function submitContact() {
                 </span>
             </button>
 
-            <div class="my-8 rounded-2xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.035]">
+            <div class="my-4 rounded-2xl border border-black/[0.06] bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.035]">
                 <div class="flex items-center gap-2">
                     <span class="relative flex h-2 w-2">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-500 opacity-40"></span>
@@ -297,16 +297,16 @@ async function submitContact() {
                     </span>
                     <span class="text-xs font-semibold uppercase tracking-[0.12em] text-muted dark:text-[#a1aaa3]">Open to opportunities</span>
                 </div>
-                <p class="mb-0 mt-3 text-sm leading-6 text-ink/80 dark:text-[#d9dfd9]">{{ profile.availability || 'Full-time remote roles with Australian companies.' }}</p>
+                <p class="mb-0 mt-2 text-xs leading-5 text-ink/80 dark:text-[#d9dfd9]">{{ profile.availability || 'Full-time remote roles with Australian companies.' }}</p>
             </div>
 
-            <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-[#89928b]">Navigate</p>
-            <nav aria-label="Main navigation" class="space-y-1">
+            <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted dark:text-[#89928b]">Navigate</p>
+            <nav aria-label="Main navigation" class="space-y-0.5">
                 <button
                     v-for="item in navItems"
                     :key="item.id"
                     type="button"
-                    class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition"
+                    class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition"
                     :class="activeSection === item.id
                         ? 'bg-ink text-white dark:bg-accent dark:text-ink'
                         : 'text-muted hover:bg-black/[0.04] hover:text-ink dark:text-[#a1aaa3] dark:hover:bg-white/[0.06] dark:hover:text-white'"
@@ -319,7 +319,7 @@ async function submitContact() {
                 </button>
             </nav>
 
-            <div class="mt-6 space-y-2 border-t border-black/[0.06] pt-5 dark:border-white/10">
+            <div class="mt-4 space-y-2 border-t border-black/[0.06] pt-4 dark:border-white/10">
                 <a
                     v-if="profile.cvAvailable"
                     :href="cvDownloadUrl"
