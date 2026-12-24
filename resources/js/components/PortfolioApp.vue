@@ -422,11 +422,11 @@ async function submitContact() {
                                 <button class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-[#e1ff84]" type="button" @click="setSection('projects')">
                                     Explore projects <ArrowUpRight :size="16" />
                                 </button>
+                                <a :href="resumeUrl" class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                                    View resume <FileText :size="15" />
+                                </a>
                                 <a v-if="profile.cvAvailable" :href="cvDownloadUrl" class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
                                     Download CV <Download :size="15" />
-                                </a>
-                                <a v-else :href="resumeUrl" class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
-                                    View resume <FileText :size="15" />
                                 </a>
                                 <button class="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white/85 transition hover:bg-white/10" type="button" @click="setSection('contact')">
                                     Get in touch <Mail :size="15" />
