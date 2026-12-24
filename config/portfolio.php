@@ -16,6 +16,7 @@ return [
     ),
     'contact_email' => env('PORTFOLIO_CONTACT_EMAIL'),
     'public_email' => env('PORTFOLIO_PUBLIC_EMAIL', 'kumar.alok00071@gmail.com'),
+    'whatsapp_number' => env('PORTFOLIO_WHATSAPP_NUMBER', '919315444804'),
     'linkedin_url' => env('PORTFOLIO_LINKEDIN_URL'),
     'github_url' => env('PORTFOLIO_GITHUB_URL', 'https://github.com/kumar-alok00071'),
     'cv_path' => env('PORTFOLIO_CV_PATH', 'cv/Alok-Kumar-Australia-Remote-Software-Engineer-Resume.pdf'),

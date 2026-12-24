@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactEnquiryReceived;
 use App\Models\ContactEnquiry;
+use App\Services\WhatsAppLinkBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,7 +14,7 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class ContactEnquiryController extends Controller
 {
-    public function __invoke(Request $request): JsonResponse|RedirectResponse
+    public function __invoke(Request $request, WhatsAppLinkBuilder $whatsApp): JsonResponse|RedirectResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -34,7 +35,9 @@ class ContactEnquiryController extends Controller
             'consent' => true,
         ]);
 
+        $whatsappUrl = $whatsApp->forEnquiry($enquiry);
         $notificationEmail = config('portfolio.contact_email');
+        $emailSent = false;
 
         if (is_string($notificationEmail) && trim($notificationEmail) !== '') {
             try {
@@ -42,15 +45,18 @@ class ContactEnquiryController extends Controller
                     (new ContactEnquiryReceived($enquiry))
                         ->replyTo($enquiry->email, $enquiry->name),
                 );
+                $emailSent = true;
             } catch (TransportExceptionInterface $exception) {
                 Log::error('Portfolio contact notification could not be delivered.', [
                     'enquiry_id' => $enquiry->id,
                     'exception' => $exception,
                 ]);
 
-                if ($request->expectsJson()) {
+                if ($request->expectsJson() || $request->is('api/*')) {
                     return response()->json([
                         'message' => 'Your enquiry was saved, but its email notification could not be sent. There is no need to submit it again.',
+                        'email_sent' => false,
+                        'whatsapp_url' => $whatsappUrl,
                     ], 201);
                 }
 
@@ -58,9 +64,11 @@ class ContactEnquiryController extends Controller
             }
         }
 
-        if ($request->expectsJson()) {
+        if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json([
                 'message' => 'Thanks for reaching out. Your enquiry has been received.',
+                'email_sent' => $emailSent,
+                'whatsapp_url' => $whatsappUrl,
             ], 201);
         }
 

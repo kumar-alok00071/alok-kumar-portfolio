@@ -28,6 +28,7 @@ const resumeUrl = root.dataset.resumeUrl || '/resume';
 const cvDownloadUrl = root.dataset.cvDownloadUrl || '/cv/download';
 const privacyUrl = root.dataset.privacyUrl || '/privacy';
 const statusMessage = ref(root.dataset.status || '');
+const whatsappFollowupUrl = ref('');
 const portraitUrl = '/images/alok-kumar.jpg';
 const activeSection = ref('home');
 const activeCategory = ref('All');
@@ -228,6 +229,7 @@ async function submitContact() {
         }
 
         statusMessage.value = payload.message;
+        whatsappFollowupUrl.value = payload.whatsapp_url || '';
         Object.assign(form, {
             name: '',
             email: '',
@@ -237,6 +239,10 @@ async function submitContact() {
             consent: false,
             website: '',
         });
+
+        if (whatsappFollowupUrl.value) {
+            window.open(whatsappFollowupUrl.value, '_blank', 'noopener,noreferrer');
+        }
     } catch (error) {
         formError.value = 'We could not reach the server. Please check your connection and try again.';
     } finally {
@@ -618,13 +624,22 @@ async function submitContact() {
                                     <a v-if="profile.githubUrl" :href="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-muted hover:text-ink dark:text-[#a1aaa3] dark:hover:text-white">
                                         GitHub <ExternalLink :size="13" />
                                     </a>
+                                    <a href="/whatsapp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-muted hover:text-ink dark:text-[#a1aaa3] dark:hover:text-white">
+                                        WhatsApp <ExternalLink :size="13" />
+                                    </a>
                                 </div>
                                 <p v-else class="mb-0 mt-2 text-xs leading-5 text-muted dark:text-[#a1aaa3]">Configure your verified email, LinkedIn, and GitHub URLs in <code class="font-mono">.env</code> when ready to publish. No unverified contact details are shown here.</p>
                             </div>
                         </div>
                         <form class="rounded-2xl border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.035] sm:p-7" @submit.prevent="submitContact">
-                            <div v-if="statusMessage" role="status" class="mb-5 flex items-start gap-2 rounded-xl bg-[#eff7dc] p-3 text-sm text-[#45651a] dark:bg-accent/10 dark:text-accent">
-                                <Check class="mt-0.5 shrink-0" :size="17" /> {{ statusMessage }}
+                            <div v-if="statusMessage" role="status" class="mb-5 rounded-xl bg-[#eff7dc] p-3 text-sm text-[#45651a] dark:bg-accent/10 dark:text-accent">
+                                <div class="flex items-start gap-2">
+                                    <Check class="mt-0.5 shrink-0" :size="17" />
+                                    <span>{{ statusMessage }}</span>
+                                </div>
+                                <a v-if="whatsappFollowupUrl" :href="whatsappFollowupUrl" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 pl-6 text-xs font-semibold underline underline-offset-4">
+                                    Open WhatsApp copy <ExternalLink :size="12" />
+                                </a>
                             </div>
                             <div v-if="formError" role="alert" class="mb-5 rounded-xl bg-red-50 p-3 text-sm text-red-700 dark:bg-red-400/10 dark:text-red-300">{{ formError }}</div>
                             <div class="grid gap-4 sm:grid-cols-2">
