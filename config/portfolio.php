@@ -2,7 +2,7 @@
 
 return [
     'name' => env('PORTFOLIO_NAME', 'Alok Kumar'),
-    'title' => env('PORTFOLIO_TITLE', 'Senior Full-Stack Software Engineer · Laravel / PHP · SaaS · AI Applications'),
+    'title' => env('PORTFOLIO_TITLE', 'AI Solutions Architect · Full Stack Developer · SaaS · Tech Lead'),
     'headline' => env('PORTFOLIO_HEADLINE', 'Thoughtful software. Built for people.'),
     'summary' => env(
         'PORTFOLIO_SUMMARY',
@@ -18,7 +18,7 @@ return [
     'public_email' => env('PORTFOLIO_PUBLIC_EMAIL', 'kumar.alok00071@gmail.com'),
     'linkedin_url' => env('PORTFOLIO_LINKEDIN_URL'),
     'github_url' => env('PORTFOLIO_GITHUB_URL', 'https://github.com/kumar-alok00071'),
-    'cv_path' => env('PORTFOLIO_CV_PATH', 'cv/alok-kumar-cv.pdf'),
+    'cv_path' => env('PORTFOLIO_CV_PATH', 'cv/Alok-Kumar-Australia-Remote-Software-Engineer-Resume.pdf'),
     'cv_updated_at' => env('PORTFOLIO_CV_UPDATED_AT'),
     'analytics_script_url' => env('PORTFOLIO_ANALYTICS_SCRIPT_URL'),
     'analytics_domain' => env('PORTFOLIO_ANALYTICS_DOMAIN'),
