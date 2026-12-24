@@ -28,6 +28,7 @@ const resumeUrl = root.dataset.resumeUrl || '/resume';
 const cvDownloadUrl = root.dataset.cvDownloadUrl || '/cv/download';
 const privacyUrl = root.dataset.privacyUrl || '/privacy';
 const statusMessage = ref(root.dataset.status || '');
+const portraitUrl = '/images/alok-kumar.jpg';
 const activeSection = ref('home');
 const activeCategory = ref('All');
 const mobileMenuOpen = ref(false);
@@ -250,7 +251,7 @@ async function submitContact() {
 
         <header class="sticky top-0 z-30 flex items-center justify-between border-b border-black/5 bg-paper/95 px-5 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#111513]/95 lg:hidden">
             <button class="flex items-center gap-3 text-left" type="button" @click="setSection('home')">
-                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-sm font-bold text-accent dark:bg-accent dark:text-ink">AK</span>
+                <img :src="portraitUrl" alt="Alok Kumar portrait" class="h-10 w-10 rounded-2xl object-cover object-top ring-2 ring-accent/70">
                 <span>
                     <span class="block text-sm font-semibold">{{ profile.name || 'Alok Kumar' }}</span>
                     <span class="block text-xs text-muted dark:text-[#a1aaa3]">Developer portfolio</span>
@@ -281,7 +282,7 @@ async function submitContact() {
 
         <aside class="hidden w-[286px] shrink-0 border-r border-black/5 bg-[#fbfcf9] px-7 py-8 dark:border-white/10 dark:bg-[#151a17] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
             <button class="flex items-center gap-3 text-left" type="button" @click="setSection('home')">
-                <span class="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-sm font-bold text-accent dark:bg-accent dark:text-ink">AK</span>
+                <img :src="portraitUrl" alt="Alok Kumar portrait" class="h-11 w-11 rounded-2xl object-cover object-top ring-2 ring-ink/10 dark:ring-accent/60">
                 <span>
                     <span class="block text-sm font-semibold tracking-tight">{{ profile.name || 'Alok Kumar' }}</span>
                     <span class="block text-xs text-muted dark:text-[#a1aaa3]">Developer portfolio</span>
@@ -401,7 +402,8 @@ async function submitContact() {
                         <div class="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10"></div>
                         <div class="pointer-events-none absolute -right-4 -top-12 h-48 w-48 rounded-full border border-white/10"></div>
                         <div class="pointer-events-none absolute bottom-[-110px] right-[26%] h-48 w-48 rounded-full bg-accent/10 blur-3xl"></div>
-                        <div class="relative max-w-3xl">
+                        <div class="relative grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+                            <div class="max-w-3xl">
                             <p class="mb-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
                                 <Sparkles :size="14" />
                                 {{ profile.title || 'Full Stack Developer · AI Application Developer' }}
@@ -434,6 +436,13 @@ async function submitContact() {
                                 <span class="flex items-center gap-2"><Check class="text-accent" :size="14" /> Full-time remote roles</span>
                                 <span class="flex items-center gap-2"><Check class="text-accent" :size="14" /> Based in {{ profile.location || 'India' }}</span>
                                 <span class="flex items-center gap-2"><Check class="text-accent" :size="14" /> Open to Australian teams</span>
+                            </div>
+                            </div>
+                            <div class="hidden justify-end lg:flex">
+                                <div class="relative">
+                                    <div class="absolute -inset-2 rounded-[26px] border border-accent/30"></div>
+                                    <img :src="portraitUrl" alt="Alok Kumar — Senior Full-Stack Software Engineer" class="relative h-64 w-64 rounded-[22px] object-cover object-top shadow-2xl ring-2 ring-white/15">
+                                </div>
                             </div>
                         </div>
                     </div>
