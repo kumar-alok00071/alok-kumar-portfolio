@@ -12,6 +12,7 @@ import {
     Mail,
     MapPin,
     Menu,
+    MessageCircle,
     Moon,
     Send,
     Sparkles,
@@ -184,6 +185,28 @@ function setSection(section) {
     mobileMenuOpen.value = false;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById(section)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+}
+
+function sendViaWhatsApp() {
+    formError.value = '';
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+        formError.value = 'Please fill in your name, work email, and message before sending via WhatsApp.';
+        return;
+    }
+    const lines = [
+        'Hi Alok, new portfolio enquiry:',
+        `Name: ${form.name.trim()}`,
+        `Email: ${form.email.trim()}`,
+    ];
+    if (form.company.trim()) {
+        lines.push(`Company: ${form.company.trim()}`);
+    }
+    if (form.opportunity.trim()) {
+        lines.push(`Role: ${form.opportunity.trim()}`);
+    }
+    lines.push('', 'Message:', form.message.trim());
+    const url = `/whatsapp?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function toggleTheme() {
@@ -660,12 +683,15 @@ async function submitContact() {
                                 <span>I agree that my details may be used to respond to this enquiry. <span class="text-red-500">*</span></span>
                             </label>
                             <p v-if="fieldErrors.consent" class="mt-1 text-xs text-red-600">{{ fieldErrors.consent[0] }}</p>
-                            <div class="mt-6 flex flex-wrap items-center gap-4">
+                            <div class="mt-6 flex flex-wrap items-center gap-3">
                                 <button class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2a3832] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-accent dark:text-ink dark:hover:bg-[#e1ff84]" type="submit" :disabled="isSubmitting">
                                     <Send :size="15" /> {{ isSubmitting ? 'Sending...' : 'Send enquiry' }}
                                 </button>
-                                <span class="text-[11px] text-muted dark:text-[#89928b]">Your message is stored in this site's database.</span>
+                                <button class="inline-flex items-center gap-2 rounded-full border border-emerald-600/40 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-500/20 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25" type="button" @click="sendViaWhatsApp">
+                                    <MessageCircle :size="15" /> Send via WhatsApp
+                                </button>
                             </div>
+                            <p class="mt-3 text-[11px] text-muted dark:text-[#89928b]">Your message is stored securely and routed via email &amp; WhatsApp.</p>
                         </form>
                     </div>
                 </section>

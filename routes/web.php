@@ -10,6 +10,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ResumeController;
 use App\Http\Controllers\SitemapController;
 use App\Services\WhatsAppLinkBuilder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', PortfolioController::class)->name('home');
@@ -26,8 +27,9 @@ Route::post('/api/ask', [AskController::class, 'query'])
     ->middleware('throttle:20,1')
     ->name('ask.query');
 Route::view('/privacy', 'privacy')->name('privacy');
-Route::get('/whatsapp', function (WhatsAppLinkBuilder $whatsApp) {
-    $url = $whatsApp->forGreeting();
+Route::get('/whatsapp', function (Request $request, WhatsAppLinkBuilder $whatsApp) {
+    $text = $request->query('text');
+    $url = $whatsApp->forGreeting(is_string($text) ? $text : null);
 
     abort_if($url === null, 404, 'WhatsApp contact is not configured.');
 
