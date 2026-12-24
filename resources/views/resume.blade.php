@@ -114,6 +114,29 @@
                     @endforeach
                 </div>
             </section>
+
+            <section class="mt-10">
+                <h2 class="text-sm font-bold uppercase tracking-[0.18em] text-[#698c2b] dark:text-accent">Education &amp; credentials</h2>
+                <article class="mt-4 rounded-2xl border border-black/[0.07] bg-white p-5 dark:border-white/10 dark:bg-white/[0.035]">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="text-base font-semibold">Bachelor of Technology (B.Tech), Electronics Engineering</h3>
+                        <span class="text-xs text-muted dark:text-[#a1aaa3]">2008 – 2012</span>
+                    </div>
+                    <p class="mt-1 text-xs text-muted dark:text-[#89928b]">West Bengal University of Technology, Kolkata, India</p>
+                    <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-6 text-ink/80 dark:text-[#c5cdc6]">
+                        <li>GATE M.Tech Qualified, 2013</li>
+                        <li>Certificate of Excellence — IIT-BHU Techfest, &ldquo;ROBO-OPUS&rdquo;</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="mt-10">
+                <h2 class="text-sm font-bold uppercase tracking-[0.18em] text-[#698c2b] dark:text-accent">Additional information</h2>
+                <div class="mt-4 rounded-2xl border border-black/[0.07] bg-white p-5 text-sm leading-7 text-ink/80 dark:border-white/10 dark:bg-white/[0.035] dark:text-[#c5cdc6]">
+                    <p><strong>Languages:</strong> English, Hindi</p>
+                    <p class="mt-1"><strong>Work preference:</strong> Full-time / part-time remote employee, based in India, for an Australia-based employer.</p>
+                </div>
+            </section>
         </main>
     </div>
 @endsection
